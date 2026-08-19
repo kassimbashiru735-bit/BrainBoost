@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Brain Boost — daily brain-training games for memory, calculation, patterns, focus and recognition.">
+<title>Brain Boost</title>
+<style>
+:root{--bg:#070b16;--panel:#10172a;--panel2:#151e35;--text:#f5f7ff;--muted:#9ba7c2;--accent:#7c5cff;--accent2:#20d6a0;--gold:#ffc857;--danger:#ff5c72;--line:#26314c;--shadow:0 18px 50px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button{font:inherit;border:0;color:inherit;cursor:pointer}body{padding-bottom:84px}
+.app{width:min(760px,100%);margin:auto;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}.brand{display:flex;align-items:center;gap:10px}.brain{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#35c7ff);display:grid;place-items:center;font-size:23px;box-shadow:0 10px 30px rgba(124,92,255,.3)}h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12px}.iconBtn{width:42px;height:42px;border-radius:13px;background:var(--panel);border:1px solid var(--line)}
+.card{background:linear-gradient(180deg,var(--panel),#0d1425);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}.hero{background:radial-gradient(circle at 90% 10%,rgba(124,92,255,.3),transparent 35%),linear-gradient(135deg,#151d39,#0d1425)}.hero h2{margin:0 0 5px;font-size:26px}.hero p{margin:0;color:var(--muted);line-height:1.45}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}.stat{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:15px;padding:11px}.stat b{display:block;font-size:18px}.stat span{color:var(--muted);font-size:11px}
+.sectionTitle{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionTitle h3{margin:0;font-size:16px}.sectionTitle span{font-size:12px;color:var(--muted)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px}.game{position:relative;text-align:left;padding:17px;border-radius:19px;background:var(--panel);border:1px solid var(--line);min-height:138px;transition:.18s}.game:active{transform:scale(.97)}.game .emoji{font-size:27px}.game h4{margin:12px 0 4px;font-size:15px}.game p{margin:0;color:var(--muted);font-size:11px;line-height:1.35}.pill{position:absolute;right:10px;top:10px;font-size:9px;padding:4px 7px;border-radius:99px;background:rgba(124,92,255,.18);color:#bdb2ff}
+.progress{height:9px;background:#202a43;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#35c7ff);border-radius:inherit;width:0;transition:.3s}
+.bottom{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);width:min(760px,100%);height:70px;background:rgba(9,13,25,.94);backdrop-filter:blur(15px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:7px 12px env(safe-area-inset-bottom)}.nav{background:none;color:var(--muted);font-size:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.nav b{font-size:20px}.nav.active{color:var(--text)}
+.view{display:none}.view.active{display:block}.hidden{display:none!important}
+.back{display:flex;align-items:center;gap:9px;background:none;color:var(--muted);padding:5px 0;margin-bottom:13px}.gameHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.gameHead h2{margin:0;font-size:22px}.timer{font-size:18px;font-weight:800;color:var(--gold)}.score{color:var(--accent2);font-weight:800}
+.playArea{text-align:center;min-height:310px;display:flex;flex-direction:column;justify-content:center;align-items:center}.challengeText{font-size:44px;font-weight:900;letter-spacing:2px;margin:15px 0}.hint{color:var(--muted);font-size:13px;margin:0 0 18px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:460px}.choice{background:var(--panel2);border:1px solid var(--line);border-radius:17px;min-height:58px;font-weight:800;font-size:18px}.choice.correct{background:rgba(32,214,160,.18);border-color:var(--accent2)}.choice.wrong{background:rgba(255,92,114,.16);border-color:var(--danger)}.primary{background:linear-gradient(135deg,var(--accent),#4b9cff);padding:13px 20px;border-radius:15px;font-weight:800;box-shadow:0 9px 25px rgba(124,92,255,.25)}.secondary{background:var(--panel2);border:1px solid var(--line);padding:12px 18px;border-radius:14px;font-weight:700}.row{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}.notice{padding:12px;border-radius:14px;background:rgba(255,200,87,.09);border:1px solid rgba(255,200,87,.2);color:#ffe39b;font-size:12px;line-height:1.45}
+.gridPattern{display:grid;grid-template-columns:repeat(4,54px);gap:8px;justify-content:center;margin:16px auto}.cell{width:54px;height:54px;border-radius:12px;background:#1c2740;border:1px solid #2c3855}.cell.on{background:var(--accent);box-shadow:0 0 20px rgba(124,92,255,.5)}.cell.selected{background:var(--accent2)}
+.objects{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}.obj{font-size:43px;width:70px;height:70px;background:var(--panel2);border-radius:16px;display:grid;place-items:center;border:2px solid transparent}.obj.selected{border-color:var(--accent2)}
+.profileRow{display:flex;align-items:center;gap:15px}.levelCircle{width:70px;height:70px;border-radius:50%;background:conic-gradient(var(--accent) var(--deg),#252f49 0);display:grid;place-items:center}.levelCircle span{width:56px;height:56px;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-weight:900}.achievement{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.achievement:last-child{border-bottom:0}.badge{width:42px;height:42px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;font-size:20px}.locked{opacity:.4}
+.historyItem{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.historyItem:last-child{border:0}.small{font-size:11px;color:var(--muted)}
+.modal{position:fixed;z-index:50;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}.modal.show{display:flex}.sheet{width:min(760px,100%);background:var(--panel);border:1px solid var(--line);border-radius:25px 25px 0 0;padding:20px;max-height:90vh;overflow:auto}.setting{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.switch{width:52px;height:30px;border-radius:99px;background:#2b3650;padding:3px}.switch i{display:block;width:24px;height:24px;border-radius:50%;background:white;transition:.2s}.switch.on{background:var(--accent)}.switch.on i{transform:translateX(22px)}
+.light{--bg:#f4f6fb;--panel:#fff;--panel2:#eef1f8;--text:#11172a;--muted:#64708b;--line:#dfe4ef}.light .bottom{background:rgba(255,255,255,.94)}
+.toast{position:fixed;z-index:80;left:50%;bottom:85px;transform:translateX(-50%) translateY(20px);background:#151d31;border:1px solid var(--line);padding:11px 16px;border-radius:14px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:420px){.games{gap:8px}.game{padding:14px;min-height:130px}.gridPattern{grid-template-columns:repeat(4,48px)}.cell{width:48px;height:48px}.challengeText{font-size:38px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="brain">🧠</div><div><h1>Brain Boost</h1><div class="sub">Train. Improve. Repeat.</div></div></div>
+  <button class="iconBtn" onclick="openSettings()">⚙️</button>
+</header>
+
+<section id="home" class="view active">
+  <div class="card hero">
+    <h2>Ready to boost your brain?</h2><p>Short daily games designed to challenge memory, focus, calculation and pattern recognition.</p>
+    <div class="stats"><div class="stat"><b id="xp">0</b><span>XP</span></div><div class="stat"><b id="streak">0 🔥</b><span>DAY STREAK</span></div><div class="stat"><b id="level">1</b><span>LEVEL</span></div></div>
+  </div>
+  <div class="card">
+    <div class="sectionTitle"><h3>Daily Challenge</h3><span id="dailyLabel">Ready</span></div>
+    <p class="small">Complete today's mixed brain session and earn a bonus.</p>
+    <div class="progress" style="margin:12px 0"><i id="dailyProgress"></i></div>
+    <button class="primary" style="width:100%" onclick="startDaily()">▶ Start Daily Challenge</button>
+  </div>
+  <div class="sectionTitle"><h3>Brain Games</h3><span>Play anytime</span></div>
+  <div class="games">
+    <button class="game" onclick="startGame('memory')"><span class="emoji">🧠</span><span class="pill">MEMORY</span><h4>Memory Flash</h4><p>Remember what you see and recall it.</p></button>
+    <button class="game" onclick="startGame('math')"><span class="emoji">⚡</span><span class="pill">SPEED</span><h4>Mental Math</h4><p>Solve calculations before time runs out.</p></button>
+    <button class="game" onclick="startGame('pattern')"><span class="emoji">🔷</span><span class="pill">PATTERN</span><h4>Pattern Recall</h4><p>Watch the pattern. Rebuild it from memory.</p></button>
+    <button class="game" onclick="startGame('sequence')"><span class="emoji">🔢</span><span class="pill">SEQUENCE</span><h4>Sequence</h4><p>Remember a growing sequence of symbols.</p></button>
+    <button class="game" onclick="startGame('focus')"><span class="emoji">🎯</span><span class="pill">FOCUS</span><h4>Focus Target</h4><p>Find the target while distractions appear.</p></button>
+    <button class="game" onclick="startGame('odd')"><span class="emoji">👁️</span><span class="pill">VISION</span><h4>Odd One Out</h4><p>Spot the one item that doesn't belong.</p></button>
+  </div>
+</section>
+
+<section id="statsView" class="view">
+  <div class="sectionTitle"><h3>Your Progress</h3><span>Stored only on this device</span></div>
+  <div class="card">
+    <div class="profileRow"><div class="levelCircle" id="levelCircle" style="--deg:0deg"><span id="levelBig">1</span></div><div><h2 style="margin:0">Level <span id="levelText">1</span></h2><p class="small"><span id="nextXP">100</span> XP to next level</p></div></div>
+    <div class="progress" style="margin-top:16px"><i id="levelProgress"></i></div>
+  </div>
+  <div class="stats" style="margin-top:0"><div class="stat card"><b id="gamesPlayed">0</b><span>GAMES</span></div><div class="stat card"><b id="bestScore">0</b><span>BEST SCORE</span></div><div class="stat card"><b id="totalCorrect">0</b><span>CORRECT</span></div></div>
+  <div class="sectionTitle"><h3>Game Records</h3></div><div class="card" id="records"></div>
+  <div class="sectionTitle"><h3>Achievements</h3></div><div class="card" id="achievements"></div>
+</section>
+
+<section id="historyView" class="view">
+  <div class="sectionTitle"><h3>Activity</h3><span>Your device history</span></div>
+  <div class="card" id="history"></div>
+</section>
+
+<section id="play" class="view">
+  <button class="back" onclick="quitGame()">← Back to games</button>
+  <div class="gameHead"><h2 id="gameTitle">Game</h2><div><span class="score" id="gameScore">0</span> · <span class="timer" id="gameTimer">--</span></div></div>
+  <div class="progress"><i id="roundProgress"></i></div>
+  <div id="playArea" class="card playArea"></div>
+</section>
+</div>
+
+<nav class="bottom">
+<button class="nav active" data-view="home" onclick="showView('home',this)"><b>🏠</b>Home</button>
+<button class="nav" data-view="statsView" onclick="showView('statsView',this)"><b>📈</b>Progress</button>
+<button class="nav" data-view="historyView" onclick="showView('historyView',this)"><b>🕘</b>History</button>
+</nav>
+
+<div class="modal" id="settings"><div class="sheet">
+<div class="sectionTitle"><h3>Settings</h3><button class="secondary" onclick="closeSettings()">Close</button></div>
+<div class="setting"><div><b>Sound effects</b><div class="small">Game feedback sounds</div></div><button class="switch on" id="soundSwitch" onclick="toggleSound()"><i></i></button></div>
+<div class="setting"><div><b>Vibration</b><div class="small">Haptic feedback where supported</div></div><button class="switch on" id="vibeSwitch" onclick="toggleVibe()"><i></i></button></div>
+<div class="setting"><div><b>Light theme</b><div class="small">Change the appearance</div></div><button class="switch" id="themeSwitch" onclick="toggleTheme()"><i></i></button></div>
+<div style="margin-top:18px" class="notice">Your Brain Boost progress is saved locally in this browser/device. No account, AI, API or cloud synchronization is used.</div>
+<div class="row" style="margin-top:16px"><button class="secondary" onclick="exportData()">Export Progress</button><button class="secondary" onclick="resetData()">Reset Local Data</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const KEY='brainboost_v1';
+const defaultData={xp:0,streak:0,lastDay:'',games:0,totalCorrect:0,bestScore:0,records:{},history:[],achievements:{},sound:true,vibe:true,theme:false,daily:{day:'',done:false,progress:0}};
+let data=load(); let game=null; let timerInt=null; let audioCtx=null;
+
+function load(){try{return {...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}'),records:{...defaultData.records,...(JSON.parse(localStorage.getItem(KEY)||'{}').records||{})}}}catch(e){return {...defaultData}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));updateUI()}
+function dayKey(){return new Date().toISOString().slice(0,10)}
+function updateStreak(){let d=dayKey();if(data.lastDay!==d){let y=new Date();y.setDate(y.getDate()-1);let yd=y.toISOString().slice(0,10);if(data.lastDay===yd)data.streak++;else if(data.lastDay!==d)data.streak=1;data.lastDay=d} if(data.daily.day!==d){data.daily={day:d,done:false,progress:0}}}
+function level(){return Math.floor(data.xp/100)+1}
+function xpIn(){return data.xp%100}
+function updateUI(){updateStreak();document.getElementById('xp').textContent=data.xp;document.getElementById('streak').textContent=data.streak+' 🔥';document.getElementById('level').textContent=level();document.getElementById('dailyProgress').style.width=(data.daily.progress/3*100)+'%';document.getElementById('dailyLabel').textContent=data.daily.done?'Completed ✓':data.daily.progress+'/3 games';document.getElementById('gamesPlayed').textContent=data.games;document.getElementById('bestScore').textContent=data.bestScore;document.getElementById('totalCorrect').textContent=data.totalCorrect;
+let lv=level(),pct=xpIn();document.getElementById('levelBig').textContent=lv;document.getElementById('levelText').textContent=lv;document.getElementById('nextXP').textContent=100-pct;document.getElementById('levelProgress').style.width=pct+'%';document.getElementById('levelCircle').style.setProperty('--deg',(pct*3.6)+'deg');
+if(data.theme)document.body.classList.add('light');else document.body.classList.remove('light');
+renderRecords();renderAchievements();renderHistory();saveSilent()}
+function saveSilent(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function addXP(n){let old=level();data.xp+=n;if(level()>old){sound('level');toast('🎉 Level '+level()+' reached!')}save()}
+function finishGame(type,score,correct){data.games++;data.totalCorrect+=correct;data.bestScore=Math.max(data.bestScore,score);data.records[type]=Math.max(data.records[type]||0,score);data.history.unshift({type,score,correct,date:new Date().toLocaleString()});data.history=data.history.slice(0,30);addXP(Math.max(5,Math.round(score/5)));unlock();save()}
+function unlock(){let a=data.achievements;const checks=[['first','First Game','🎮',data.games>=1],['hundred','100 XP','⭐',data.xp>=100],['five','Five Games','🔥',data.games>=5],['streak3','3 Day Streak','📅',data.streak>=3],['memory','Memory Master','🧠',(data.records.memory||0)>=300],['speed','Speed Thinker','⚡',(data.records.math||0)>=300]];checks.forEach(x=>{if(x[3]&&!a[x[0]]){a[x[0]]=true;toast('🏅 Achievement: '+x[1]);sound('achievement')}})}
+function renderRecords(){let names={memory:'Memory Flash',math:'Mental Math',pattern:'Pattern Recall',sequence:'Sequence',focus:'Focus Target',odd:'Odd One Out'};document.getElementById('records').innerHTML=Object.keys(names).map(k=>`<div class="historyItem"><span>${names[k]}</span><b>${data.records[k]||0}</b></div>`).join('')}
+function renderAchievements(){let names=[['first','First Game','🎮','Play your first game'],['hundred','100 XP','⭐','Earn 100 XP'],['five','Five Games','🔥','Play five games'],['streak3','3 Day Streak','📅','Keep a 3-day streak'],['memory','Memory Master','🧠','Score 300 in Memory Flash'],['speed','Speed Thinker','⚡','Score 300 in Mental Math']];document.getElementById('achievements').innerHTML=names.map(a=>`<div class="achievement ${data.achievements[a[0]]?'':'locked'}"><div class="badge">${a[2]}</div><div><b>${a[1]}</b><div class="small">${a[3]}</div></div></div>`).join('')}
+function renderHistory(){let el=document.getElementById('history');el.innerHTML=data.history.length?data.history.map(h=>`<div class="historyItem"><div><b>${title(h.type)}</b><div class="small">${h.date} · ${h.correct} correct</div></div><strong>+${h.score}</strong></div>`).join(''):`<div class="small" style="padding:20px;text-align:center">Your completed games will appear here.</div>`}
+function title(k){return ({memory:'Memory Flash',math:'Mental Math',pattern:'Pattern Recall',sequence:'Sequence',focus:'Focus Target',odd:'Odd One Out'})[k]||k}
+function showView(id,btn){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));if(btn)btn.classList.add('active');if(id!=='play')updateUI()}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('show'),1800)}
+function sound(kind){if(!data.sound)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();let f={tap:500,good:760,bad:180,level:920,achievement:1100}[kind]||500;o.frequency.value=f;o.type=kind==='bad'?'sawtooth':'sine';g.gain.setValueAtTime(.001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.09,audioCtx.currentTime+.01);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.13);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.14)}catch(e){}}
+function vibe(ms=30){if(data.vibe&&navigator.vibrate)navigator.vibrate(ms)}
+function feedback(ok){sound(ok?'good':'bad');vibe(ok?25:60)}
+function startGame(type){stopTimer();game={type,round:0,score:0,correct:0,done:false};document.getElementById('gameTitle').textContent=title(type);document.getElementById('gameScore').textContent='0';showView('play');nextRound()}
+function quitGame(){if(game&&!game.done){stopTimer();game=null}showView('home',document.querySelector('[data-view="home"]'))}
+function stopTimer(){clearInterval(timerInt);timerInt=null}
+function setTimer(sec,cb){stopTimer();let left=sec;document.getElementById('gameTimer').textContent=left+'s';timerInt=setInterval(()=>{left--;document.getElementById('gameTimer').textContent=left+'s';if(left<=0){stopTimer();cb()}},1000)}
+function nextRound(){if(!game)return;game.round++;document.getElementById('roundProgress').style.width=(game.round/10*100)+'%';if(game.round>10)return endGame();({memory:memoryRound,math:mathRound,pattern:patternRound,sequence:sequenceRound,focus:focusRound,odd:oddRound}[game.type])()}
+function endGame(){stopTimer();game.done=true;let bonus=Math.round(game.correct*8);let score=game.score+bonus;finishGame(game.type,score,game.correct);document.getElementById('gameTimer').textContent='✓';document.getElementById('playArea').innerHTML=`<div style="font-size:48px">🏆</div><h2>Session complete!</h2><p class="hint">${game.correct}/10 correct</p><div class="stats" style="width:100%"><div class="stat"><b>${score}</b><span>SCORE</span></div><div class="stat"><b>+${Math.max(5,Math.round(score/5))}</b><span>XP</span></div><div class="stat"><b>${game.correct}</b><span>CORRECT</span></div></div><div class="row" style="margin-top:18px"><button class="primary" onclick="startGame('${game.type}')">Play Again</button><button class="secondary" onclick="quitGame()">Home</button></div>`}
+function answer(ok,pts=20){feedback(ok);if(ok){game.correct++;game.score+=pts;document.getElementById('gameScore').textContent=game.score}setTimeout(nextRound,230)}
+function memoryRound(){let n=Math.min(4+Math.floor(game.round/2),8),arr=Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');document.getElementById('playArea').innerHTML=`<div class="hint">Remember this number</div><div class="challengeText">${arr}</div><p class="hint">It will disappear...</p>`;setTimeout(()=>{document.getElementById('playArea').innerHTML=`<div class="hint">What was the number?</div><div class="choices">${makeOptions(arr,3,'num')}</div>`;setTimer(8,()=>answer(false))},900+game.round*100)}
+function makeOptions(correct,count,type){let vals=[correct];while(vals.length<count){let v;if(type==='num')v=String(Math.floor(Math.random()*10**correct.length)).padStart(correct.length,'0');else v=randSeq(correct.length);if(!vals.includes(v))vals.push(v)}shuffle(vals);return vals.map(v=>`<button class="choice" onclick="answer('${v===correct}',${v===correct?25:0})">${v}</button>`).join('')}
+function randSeq(n){let s='';for(let i=0;i<n;i++)s+=Math.floor(Math.random()*10);return s}
+function mathRound(){let d=Math.min(5,2+Math.floor(game.round/3)),a=Math.floor(Math.random()*(9*d))+2,b=Math.floor(Math.random()*(8*d))+2,ops=['+','−','×'],op=ops[Math.floor(Math.random()*(game.round<3?2:3))],ans=op==='+'?a+b:op==='−'?a-b:a*b;let opts=[ans];while(opts.length<4){let v=ans+Math.floor(Math.random()*15)-7;if(v!==ans&&!opts.includes(v))opts.push(v)}shuffle(opts);document.getElementById('playArea').innerHTML=`<div class="hint">Solve as quickly as you can</div><div class="challengeText">${a} ${op} ${b}</div><div class="choices">${opts.map(v=>`<button class="choice" onclick="answer(${v===ans},${v===ans?30:0})">${v}</button>`).join('')}</div>`;setTimer(Math.max(4,9-game.round*.35),()=>answer(false))}
+function patternRound(){let count=Math.min(3+Math.floor(game.round/2),7),on=[];while(on.length<count){let x=Math.floor(Math.random()*16);if(!on.includes(x))on.push(x)}document.getElementById('playArea').innerHTML=`<div class="hint">Remember the highlighted pattern</div>${patternGrid(on,'on')}`;setTimeout(()=>{document.getElementById('playArea').innerHTML=`<div class="hint">Tap the same ${count} squares</div>${patternGrid([], '')}<button class="primary" onclick="checkPattern(${JSON.stringify(on)})">Submit</button>`;setTimer(10,()=>answer(false))},1100)}
+function patternGrid(on,cls){return `<div class="gridPattern">${Array.from({length:16},(_,i)=>`<button class="cell ${on.includes(i)?cls:''}" data-cell="${i}" onclick="this.classList.toggle('selected')"></button>`).join('')}</div>`}
+function checkPattern(on){let got=[...document.querySelectorAll('[data-cell].selected')].map(x=>+x.dataset.cell);let ok=got.length===on.length&&got.every(x=>on.includes(x));answer(ok,ok?40:0)}
+function sequenceRound(){let n=Math.min(3+Math.floor(game.round/2),7),seq=randSeq(n);document.getElementById('playArea').innerHTML=`<div class="hint">Remember the sequence in order</div><div class="challengeText">${seq}</div>`;setTimeout(()=>{document.getElementById('playArea').innerHTML=`<div class="hint">Enter the sequence</div><input id="seqInput" inputmode="numeric" maxlength="${n}" style="font-size:28px;text-align:center;width:100%;max-width:300px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text)"><button class="primary" style="margin-top:14px" onclick="answer(document.getElementById('seqInput').value==='${seq}',35)">Submit</button>`;document.getElementById('seqInput').focus();setTimer(8,()=>answer(false))},1100)}
+function focusRound(){let target=Math.floor(Math.random()*9),choices=[];for(let i=0;i<9;i++)choices.push(i);shuffle(choices);document.getElementById('playArea').innerHTML=`<div class="hint">Tap the target number: <b>${target}</b></div><div class="choices">${choices.map(x=>`<button class="choice" style="font-size:25px" onclick="answer(${x===target},${x===target?25:0})">${x}</button>`).join('')}</div>`;setTimer(Math.max(2.5,5-game.round*.2),()=>answer(false))}
+function oddRound(){let icons=['🔵','🟢','🟣','🟠','🔺','🟨','⭐','◆'];let base=icons[Math.floor(Math.random()*icons.length)],different=icons.filter(x=>x!==base)[Math.floor(Math.random()*(icons.length-1))],arr=Array(6).fill(base),idx=Math.floor(Math.random()*6);arr[idx]=different;document.getElementById('playArea').innerHTML=`<div class="hint">Find the item that is different</div><div class="objects">${arr.map((x,i)=>`<button class="obj" onclick="answer(${i===idx},30)">${x}</button>`).join('')}</div>`;setTimer(Math.max(3,6-game.round*.25),()=>answer(false))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startDaily(){if(data.daily.done){toast('Daily Challenge already completed today ✓');return}let types=['memory','math','pattern'];let t=types[data.daily.progress];startGame(t);game.daily=true}
+const oldEnd=endGame; endGame=function(){if(game&&game.daily&&!game.done){data.daily.progress++;if(data.daily.progress>=3){data.daily.done=true;addXP(50);toast('🎁 Daily bonus +50 XP!')}save()}oldEnd()}
+function openSettings(){document.getElementById('settings').classList.add('show')}
+function closeSettings(){document.getElementById('settings').classList.remove('show')}
+function toggleSound(){data.sound=!data.sound;document.getElementById('soundSwitch').classList.toggle('on',data.sound);save()}
+function toggleVibe(){data.vibe=!data.vibe;document.getElementById('vibeSwitch').classList.toggle('on',data.vibe);save()}
+function toggleTheme(){data.theme=!data.theme;document.getElementById('themeSwitch').classList.toggle('on',data.theme);save()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='brain-boost-progress.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Reset all Brain Boost progress on this device?')){localStorage.removeItem(KEY);data=load();closeSettings();updateUI();toast('Progress reset')}}
+updateUI();
+</script>
+</body>
+</html>
