@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Brain Boost</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #070b16;
+      color: #f5f7ff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 0 80px 0;
+    }
+    #app {
+      max-width: 760px;
+      width: 100%;
+      background: #070b16;
+      padding: 16px 16px 20px;
+      min-height: 100vh;
+      position: relative;
+    }
+    .card, .panel {
+      background: #10172a;
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      border: 1px solid #26314c;
+      transition: all 0.2s;
+    }
+    .panel-light {
+      background: #151e35;
+    }
+    .flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .text-muted { color: #9ba7c2; }
+    .text-accent { color: #7c5cff; }
+    .text-gold { color: #ffc857; }
+    .text-danger { color: #ff5c72; }
+    .text-green { color: #20d6a0; }
+    .bg-accent { background: #7c5cff; }
+    .bg-green { background: #20d6a0; }
+    .btn {
+      background: #26314c;
+      border: none;
+      color: #f5f7ff;
+      padding: 12px 18px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      touch-action: manipulation;
+    }
+    .btn-primary {
+      background: #7c5cff;
+      color: white;
+    }
+    .btn-success {
+      background: #20d6a0;
+      color: #070b16;
+    }
+    .btn-danger {
+      background: #ff5c72;
+      color: white;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #26314c;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      min-height: 40px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .game-card {
+      background: #10172a;
+      border: 1px solid #26314c;
+      border-radius: 20px;
+      padding: 16px 12px;
+      transition: 0.1s;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .game-card:active { opacity: 0.7; }
+    .badge {
+      background: #26314c;
+      border-radius: 60px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #9ba7c2;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #10172a;
+      border-top: 1px solid #26314c;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 env(safe-area-inset-bottom, 8px);
+      max-width: 760px;
+      margin: 0 auto;
+      z-index: 50;
+      backdrop-filter: blur(4px);
+    }
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: #9ba7c2;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 12px;
+      border-radius: 30px;
+      transition: 0.1s;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .nav-item.active {
+      color: #7c5cff;
+      background: #1f2942;
+    }
+    .nav-item span { font-size: 1.6rem; line-height: 1; }
+    .progress-bar {
+      height: 6px;
+      background: #26314c;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #7c5cff;
+      border-radius: 12px;
+      width: 0%;
+      transition: width 0.2s;
+    }
+    .timer-ring {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1f2942;
+      padding: 4px 14px 4px 10px;
+      border-radius: 60px;
+      font-weight: 600;
+    }
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .option-btn {
+      background: #151e35;
+      border: 2px solid #26314c;
+      border-radius: 16px;
+      padding: 16px 8px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #f5f7ff;
+      transition: 0.1s;
+      cursor: pointer;
+      touch-action: manipulation;
+      min-height: 64px;
+    }
+    .option-btn.correct { border-color: #20d6a0; background: #1a3a32; }
+    .option-btn.wrong { border-color: #ff5c72; background: #3d1e2a; }
+    .option-btn:active { transform: scale(0.96); }
+    .hidden { display: none !important; }
+    .mt-2 { margin-top: 12px; }
+    .mb-2 { margin-bottom: 12px; }
+    .text-center { text-align: center; }
+    .w-full { width: 100%; }
+    .level-ring {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: conic-gradient(#7c5cff var(--level-deg, 0%), #26314c var(--level-deg, 0%));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .level-ring-inner {
+      background: #10172a;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+    .settings-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(7,11,22,0.8);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .settings-sheet {
+      background: #10172a;
+      border-radius: 32px 32px 0 0;
+      padding: 24px 20px 40px;
+      max-width: 760px;
+      width: 100%;
+      border: 1px solid #26314c;
+      border-bottom: none;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid #1f2942;
+    }
+    .toggle {
+      width: 48px;
+      height: 28px;
+      background: #26314c;
+      border-radius: 60px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.15s;
+      touch-action: manipulation;
+    }
+    .toggle.active { background: #7c5cff; }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.15s;
+    }
+    .toggle.active::after { left: 22px; }
+    .achievement-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #1f2942;
+      align-items: center;
+    }
+    .achievement-item.locked { opacity: 0.4; }
+    .history-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #1f2942;
+      display: flex;
+      justify-content: space-between;
+    }
+    .pattern-cell {
+      background: #1f2942;
+      border-radius: 8px;
+      aspect-ratio: 1;
+      border: 2px solid #26314c;
+      transition: 0.1s;
+      cursor: pointer;
+    }
+    .pattern-cell.highlight {
+      background: #7c5cff;
+      border-color: #7c5cff;
+    }
+    .pattern-cell.selected {
+      background: #20d6a0;
+      border-color: #20d6a0;
+    }
+    @media (max-width: 480px) {
+      .grid-2 { gap: 10px; }
+      .option-grid { grid-template-columns: 1fr 1fr; }
+      .game-card { padding: 14px 10px; }
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #070b16; }
+    ::-webkit-scrollbar-thumb { background: #26314c; border-radius: 12px; }
+  </style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+  (function(){
+    "use strict";
+
+    const STORE_KEY = 'brainboost_v2';
+    let data = loadData();
+
+    function defaultData() {
+      return {
+        xp: 0,
+        streak: 0,
+        lastDay: null,
+        gamesPlayed: 0,
+        totalCorrect: 0,
+        bestScore: 0,
+        gameRecords: { memory:0, math:0, pattern:0, sequence:0, focus:0, oddone:0 },
+        history: [],
+        achievements: [],
+        dailyCompleted: null,
+        settings: { sound: true, vibration: true, dark: true }
+      };
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultData();
+        const parsed = JSON.parse(raw);
+        const def = defaultData();
+        for (let k in def) { if (!(k in parsed)) parsed[k] = def[k]; }
+        return parsed;
+      } catch(e) { return defaultData(); }
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch(e){}
+    }
+
+    let currentTab = 'home';
+    let activeGame = null;
+    let gameState = {
+      questionIndex: 0,
+      totalQuestions: 20,
+      score: 0,
+      correctCount: 0,
+      locked: false,
+      timerInterval: null,
+      timerSeconds: 12,
+      answers: [],
+      patternGrid: [],
+      sequenceAnswer: '',
+      focusTarget: 0,
+      oddOneIndex: 0,
+      combo: 0,
+      daily: false,
+      memoryNumber: null,
+      memoryChoices: []
+    };
+    let pendingTimeouts = [];
+
+    function clearAllTimers() {
+      if (gameState.timerInterval) { clearInterval(gameState.timerInterval); gameState.timerInterval = null; }
+      pendingTimeouts.forEach(t => clearTimeout(t));
+      pendingTimeouts = [];
+    }
+
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+      }
+    }
+    function playTone(freq, duration, type='sine', vol=0.15) {
+      if (!data.settings.sound) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = vol;
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch(e){}
+    }
+    function soundCorrect() { playTone(880, 0.18, 'sine', 0.12); setTimeout(()=>playTone(1100,0.12,'sine',0.1),120); }
+    function soundWrong() { playTone(300, 0.25, 'sawtooth', 0.08); }
+    function soundTick() { playTone(600, 0.06, 'sine', 0.05); }
+    function soundComplete() { playTone(523,0.15); setTimeout(()=>playTone(659,0.15),150); setTimeout(()=>playTone(784,0.2),300); }
+
+    function vibrate(ms=20) {
+      if (data.settings.vibration && navigator.vibrate) navigator.vibrate(ms);
+    }
+
+    const app = document.getElementById('app');
+
+    function render() {
+      clearAllTimers();
+      if (activeGame && gameState.questionIndex < 20) {
+        renderGame();
+        return;
+      }
+      if (currentTab === 'home') renderHome();
+      else if (currentTab === 'progress') renderProgress();
+      else if (currentTab === 'history') renderHistory();
+      else renderHome();
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      if (activeGame) { 
+        clearAllTimers(); 
+        activeGame = null; 
+        gameState.locked = false;
+      }
+      render();
+    }
+
+    function renderHome() {
+      const level = Math.floor(data.xp / 100);
+      const nextLevel = (level+1)*100;
+      const progress = Math.min(100, ((data.xp % 100)/100)*100);
+      app.innerHTML = `
+        <div class="flex" style="margin-bottom:8px">
+          <div><span style="font-size:1.6rem;font-weight:700;">🧠 Brain Boost</span><br><span class="text-muted" style="font-size:0.9rem;">Train. Improve. Repeat.</span></div>
+          <button class="btn btn-sm btn-outline" id="settingsBtn">⚙️</button>
+        </div>
+        <div class="card" style="background:linear-gradient(145deg,#151e35,#10172a);">
+          <h2 style="font-size:1.5rem;">Ready to boost your brain?</h2>
+          <p class="text-muted" style="margin:6px 0 12px;">Short challenges for memory, focus, calculation and pattern recognition.</p>
+          <div class="flex" style="gap:16px;flex-wrap:wrap;">
+            <span>⭐ ${data.xp} XP</span>
+            <span>🔥 ${data.streak} day streak</span>
+            <span>⬆️ Level ${level+1}</span>
+          </div>
+          <div class="progress-bar" style="margin-top:6px;"><div class="progress-fill" style="width:${progress}%"></div></div>
+          <div class="flex"><span class="text-muted" style="font-size:0.8rem;">${data.xp % 100} / ${nextLevel} XP to level ${level+2}</span></div>
+        </div>
+
+        <div class="card" style="border-left:4px solid #ffc857;">
+          <div class="flex"><span style="font-weight:700;">📅 Daily Challenge</span> <span class="badge">20 questions</span></div>
+          <p class="text-muted" style="font-size:0.9rem;margin:6px 0;">Mixed challenge — memory, math, pattern, sequence, focus, odd-one-out</p>
+          <button class="btn btn-primary w-full" id="dailyBtn">▶ Start Daily Challenge</button>
+          <div id="dailyStatus" class="text-muted" style="font-size:0.85rem;margin-top:6px;"></div>
+        </div>
+
+        <div class="grid-2">
+          ${gameCard('🧠','Memory Flash','Remember numbers and recall them.','memory')}
+          ${gameCard('⚡','Mental Math','Solve calculations before time runs out.','math')}
+          ${gameCard('🔷','Pattern Recall','Watch the pattern and rebuild it.','pattern')}
+          ${gameCard('🔢','Sequence','Remember an increasingly difficult sequence.','sequence')}
+          ${gameCard('🎯','Focus Target','Find the target before time runs out.','focus')}
+          ${gameCard('👁️','Odd One Out','Spot the item that is different.','oddone')}
+        </div>
+
+        <div style="height:20px;"></div>
+      `;
+      document.getElementById('settingsBtn').addEventListener('click', ()=>renderSettings());
+      document.getElementById('dailyBtn').addEventListener('click', ()=>startDaily());
+      checkDailyStatus();
+      document.querySelectorAll('.game-card').forEach(el => {
+        el.addEventListener('click', function() {
+          const game = this.dataset.game;
+          if (game) startGame(game);
+        });
+      });
+    }
+
+    function gameCard(emoji, title, desc, key) {
+      return `<div class="game-card" data-game="${key}">
+        <div style="font-size:2rem;">${emoji}</div>
+        <div class="badge" style="display:inline-block;margin:4px 0;">${key.toUpperCase()}</div>
+        <div style="font-weight:600;">${title}</div>
+        <div class="text-muted" style="font-size:0.8rem;">${desc}</div>
+      </div>`;
+    }
+
+    function checkDailyStatus() {
+      const el = document.getElementById('dailyStatus');
+      if (!el) return;
+      const today = new Date().toDateString();
+      if (data.dailyCompleted === today) {
+        el.innerHTML = '✅ Daily Challenge already completed today ✓';
+        document.getElementById('dailyBtn').disabled = true;
+        document.getElementById('dailyBtn').style.opacity = '0.5';
+      } else {
+        el.innerHTML = '';
+        document.getElementById('dailyBtn').disabled = false;
+        document.getElementById('dailyBtn').style.opacity = '1';
+      }
+    }
+
+    function startDaily() {
+      const today = new Date().toDateString();
+      if (data.dailyCompleted === today) {
+        alert('Daily Challenge already completed today ✓');
+        return;
+      }
+      activeGame = 'daily';
+      gameState.daily = true;
+      gameState.totalQuestions = 20;
+      gameState.questionIndex = 0;
+      gameState.score = 0;
+      gameState.correctCount = 0;
+      gameState.combo = 0;
+      generateQuestion();
+      renderGame();
+    }
+
+    function startGame(type) {
+      activeGame = type;
+      gameState.daily = false;
+      gameState.totalQuestions = 20;
+      gameState.questionIndex = 0;
+      gameState.score = 0;
+      gameState.correctCount = 0;
+      gameState.combo = 0;
+      generateQuestion();
+      renderGame();
+    }
+
+    function generateQuestion() {
+      const idx = gameState.questionIndex;
+      const total = gameState.totalQuestions;
+      if (idx >= total) { endGame(); return; }
+      gameState.locked = false;
+      gameState.timerSeconds = Math.max(6, 14 - Math.floor(idx/3));
+      if (gameState.daily) {
+        const types = ['memory','math','pattern','sequence','focus','oddone'];
+        const t = types[idx % types.length];
+        generateByType(t);
+      } else {
+        generateByType(activeGame);
+      }
+    }
+
+    function generateByType(type) {
+      const idx = gameState.questionIndex;
+      const difficulty = Math.min(1, idx/20);
+      switch(type) {
+        case 'memory': generateMemory(difficulty); break;
+        case 'math': generateMath(difficulty); break;
+        case 'pattern': generatePattern(difficulty); break;
+        case 'sequence': generateSequence(difficulty); break;
+        case 'focus': generateFocus(difficulty); break;
+        case 'oddone': generateOddOne(difficulty); break;
+        default: generateMath(difficulty);
+      }
+    }
+
+    function generateMemory(diff) {
+      let digits = 3 + Math.floor(diff * 5);
+      if (digits > 8) digits = 8;
+      let num = '';
+      for (let i=0;i<digits;i++) num += Math.floor(Math.random()*9)+1;
+      const correct = parseInt(num);
+      let choices = new Set([correct]);
+      let attempts = 0;
+      while(choices.size < 4 && attempts < 200) {
+        attempts++;
+        let offset = 0;
+        if (Math.random() > 0.5) {
+          let pos = Math.floor(Math.random() * num.length);
+          let newDigit = Math.floor(Math.random()*9)+1;
+          let arr = num.split('');
+          arr[pos] = newDigit;
+          let alt = parseInt(arr.join(''));
+          if (alt > 0 && alt !== correct && alt.toString().length === digits) choices.add(alt);
+        } else {
+          let delta = Math.floor(Math.random() * 10) + 1;
+          if (Math.random() > 0.5) delta = -delta;
+          let alt = correct + delta;
+          if (alt > 0 && alt !== correct && alt.toString().length === digits) choices.add(alt);
+        }
+      }
+      let fallback = [correct+1, correct-1, correct+2, correct-2];
+      for (let f of fallback) {
+        if (choices.size >= 4) break;
+        if (f > 0 && f !== correct && f.toString().length === digits) choices.add(f);
+      }
+      const arr = Array.from(choices).sort(()=>Math.random()-0.5);
+      gameState.memoryNumber = num;
+      gameState.memoryChoices = arr;
+      gameState.currentQuestion = { type:'memory', number:num, correct, choices:arr };
+      renderGame();
+    }
+
+    function generateMath(diff) {
+      let a,b,op,correct;
+      const ops = ['+','-','×'];
+      op = ops[Math.floor(Math.random()*ops.length)];
+      if (op === '+') { 
+        a = 2 + Math.floor(Math.random() * (8 + diff * 25)); 
+        b = 2 + Math.floor(Math.random() * (8 + diff * 20)); 
+        correct = a+b; 
+      } else if (op === '-') { 
+        a = 5 + Math.floor(Math.random() * (15 + diff * 30)); 
+        b = 2 + Math.floor(Math.random() * (8 + diff * 20)); 
+        if(a<b)[a,b]=[b,a]; 
+        correct = a-b; 
+      } else { 
+        a = 2 + Math.floor(Math.random() * (6 + diff * 15)); 
+        b = 2 + Math.floor(Math.random() * (6 + diff * 12)); 
+        correct = a*b; 
+      }
+      let choices = new Set([correct]);
+      while(choices.size < 4) {
+        let offset = Math.floor(Math.random() * 12) - 6 + (Math.random()>0.5?1:-1)*Math.floor(Math.random()*3+1);
+        let alt = correct + offset;
+        if (alt > 0 && alt !== correct) choices.add(alt);
+      }
+      const arr = Array.from(choices).sort(()=>Math.random()-0.5);
+      gameState.currentQuestion = { type:'math', display:`${a} ${op} ${b} = ?`, correct, choices:arr };
+      renderGame();
+    }
+
+    function generatePattern(diff) {
+      let count = 2 + Math.floor(diff * 6);
+      if (count > 10) count = 10;
+      const grid = Array(16).fill(0);
+      let positions = [];
+      while(positions.length < count) {
+        let p = Math.floor(Math.random()*16);
+        if(!positions.includes(p)) positions.push(p);
+      }
+      positions.forEach(p => grid[p]=1);
+      gameState.patternGrid = grid.slice();
+      gameState.currentQuestion = { type:'pattern', pattern:grid, highlight:positions, count };
+      renderGame();
+    }
+
+    function generateSequence(diff) {
+      let len = 3 + Math.floor(diff * 5);
+      if (len > 8) len = 8;
+      let seq = [];
+      for (let i=0;i<len;i++) seq.push(Math.floor(Math.random()*9)+1);
+      const correct = seq.join('');
+      gameState.currentQuestion = { type:'sequence', sequence:seq, correct };
+      renderGame();
+    }
+
+    function generateFocus(diff) {
+      const target = Math.floor(Math.random()*9)+1;
+      let nums = [];
+      for (let i=0;i<12;i++) {
+        let n;
+        do { n = Math.floor(Math.random()*9)+1; } while (n === target);
+        nums.push(n);
+      }
+      const pos = Math.floor(Math.random()*nums.length);
+      nums[pos] = target;
+      gameState.currentQuestion = { type:'focus', target, numbers:nums };
+      renderGame();
+    }
+
+    function generateOddOne(diff) {
+      const symbolSets = [
+        ['🔵','🟦','🔵','🔵'],
+        ['🟢','🟩','🟢','🟢'],
+        ['🔴','🟥','🔴','🔴'],
+        ['🟡','🟨','🟡','🟡'],
+        ['🟣','🟪','🟣','🟣'],
+        ['🟠','🟧','🟠','🟠']
+      ];
+      const set = symbolSets[Math.floor(Math.random() * symbolSets.length)];
+      const main = set[0];
+      const alt = set[1];
+      const total = 6 + Math.floor(diff * 4);
+      let arr = Array(total).fill(main);
+      const pos = Math.floor(Math.random()*total);
+      arr[pos] = alt;
+      for (let i=arr.length-1; i>0; i--) {
+        const j = Math.floor(Math.random()*(i+1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      gameState.currentQuestion = { type:'oddone', symbols:arr, oddIndex:arr.indexOf(alt) };
+      renderGame();
+    }
+
+    function renderGame() {
+      const q = gameState.currentQuestion;
+      if (!q) { endGame(); return; }
+      const idx = gameState.questionIndex;
+      const total = gameState.totalQuestions;
+      const progress = ((idx)/total)*100;
+      let html = `
+        <div class="flex" style="margin-bottom:6px;">
+          <button class="btn btn-sm btn-outline" id="gameBackBtn">← Back</button>
+          <span style="font-weight:600;">${activeGame.toUpperCase()}</span>
+          <span class="text-muted">${idx+1}/${total}</span>
+        </div>
+        <div class="flex">
+          <span>⭐ ${gameState.score}</span>
+          <span class="timer-ring">⏱️ <span id="timerDisplay">${gameState.timerSeconds}</span>s</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+        <div style="padding:12px 0;min-height:120px;">
+      `;
+
+      if (q.type === 'memory') {
+        html += `<div style="font-size:2.8rem;font-weight:700;text-align:center;padding:20px 0;" id="memoryNumber">${q.number}</div>
+        <div id="memoryChoices" class="option-grid" style="display:none;"></div>`;
+      } else if (q.type === 'math') {
+        html += `<div style="font-size:2.4rem;font-weight:600;text-align:center;padding:16px 0;">${q.display}</div>
+        <div id="mathChoices" class="option-grid"></div>`;
+      } else if (q.type === 'pattern') {
+        html += `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:300px;margin:0 auto;" id="patternGrid"></div>
+        <button class="btn btn-primary w-full mt-2" id="patternSubmit">Submit</button>`;
+      } else if (q.type === 'sequence') {
+        html += `<div style="font-size:2rem;text-align:center;letter-spacing:6px;padding:16px;" id="seqDisplay">${q.sequence.join(' ')}</div>
+        <input type="text" id="seqInput" placeholder="Enter sequence..." style="width:100%;padding:14px;border-radius:60px;border:2px solid #26314c;background:#10172a;color:#f5f7ff;font-size:1.2rem;text-align:center;">
+        <button class="btn btn-primary w-full mt-2" id="seqSubmit">Submit</button>`;
+      } else if (q.type === 'focus') {
+        html += `<div style="text-align:center;font-size:1.4rem;padding:8px;">Tap the target: <strong>${q.target}</strong></div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:320px;margin:0 auto;" id="focusGrid"></div>`;
+      } else if (q.type === 'oddone') {
+        html += `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:16px;" id="oddChoices"></div>`;
+      }
+      html += `</div>`;
+      app.innerHTML = html;
+
+      document.getElementById('gameBackBtn').addEventListener('click', ()=>{ clearAllTimers(); activeGame=null; render(); });
+
+      if (q.type === 'memory') {
+        const container = document.getElementById('memoryChoices');
+        const numDisplay = document.getElementById('memoryNumber');
+        q.choices.forEach(val => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = val;
+          btn.dataset.value = val;
+          btn.addEventListener('click', ()=>handleAnswer(val, q.correct));
+          container.appendChild(btn);
+        });
+        setTimeout(() => {
+          if (numDisplay) numDisplay.textContent = '?';
+          container.style.display = 'grid';
+          startTimer();
+        }, 700 + Math.random()*400);
+        setTimeout(() => {
+          if (!gameState.locked) startTimer();
+        }, 1200);
+      } else if (q.type === 'math') {
+        const container = document.getElementById('mathChoices');
+        q.choices.forEach(val => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = val;
+          btn.dataset.value = val;
+          btn.addEventListener('click', ()=>handleAnswer(val, q.correct));
+          container.appendChild(btn);
+        });
+        startTimer();
+      } else if (q.type === 'pattern') {
+        const grid = document.getElementById('patternGrid');
+        const pattern = q.pattern;
+        gameState.selectedPattern = [];
+        pattern.forEach((val, i) => {
+          const cell = document.createElement('div');
+          cell.className = 'pattern-cell';
+          if (val) cell.classList.add('highlight');
+          cell.dataset.index = i;
+          cell.addEventListener('click', function() {
+            if (gameState.locked) return;
+            const idx = parseInt(this.dataset.index);
+            if (gameState.selectedPattern.includes(idx)) {
+              this.classList.remove('selected');
+              gameState.selectedPattern = gameState.selectedPattern.filter(i=>i!==idx);
+            } else {
+              this.classList.add('selected');
+              gameState.selectedPattern.push(idx);
+            }
+          });
+          grid.appendChild(cell);
+        });
+        document.getElementById('patternSubmit').addEventListener('click', ()=>{
+          if (gameState.locked) return;
+          const selected = gameState.selectedPattern.sort();
+          const correct = q.highlight.slice().sort();
+          if (selected.length === correct.length && selected.every((v,i)=>v===correct[i])) {
+            handleAnswer(1,1);
+          } else {
+            handleAnswer(0,1);
+          }
+        });
+        setTimeout(() => {
+          document.querySelectorAll('.pattern-cell.highlight').forEach(c => c.classList.remove('highlight'));
+        }, 900 + Math.random()*400);
+        startTimer();
+      } else if (q.type === 'sequence') {
+        const seqDisplay = document.getElementById('seqDisplay');
+        setTimeout(() => { if(seqDisplay) seqDisplay.textContent = '? ? ?'; }, 900 + Math.random()*400);
+        document.getElementById('seqSubmit').addEventListener('click', ()=>{
+          if (gameState.locked) return;
+          const input = document.getElementById('seqInput').value.replace(/\s/g,'');
+          if (input === q.correct) handleAnswer(1,1);
+          else handleAnswer(0,1);
+        });
+        startTimer();
+      } else if (q.type === 'focus') {
+        const grid = document.getElementById('focusGrid');
+        const numbers = q.numbers;
+        numbers.forEach(num => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = num;
+          btn.dataset.value = num;
+          btn.addEventListener('click', function() {
+            if (gameState.locked) return;
+            const val = parseInt(this.dataset.value);
+            if (val === q.target) handleAnswer(1,1);
+            else handleAnswer(0,1);
+          });
+          grid.appendChild(btn);
+        });
+        startTimer();
+      } else if (q.type === 'oddone') {
+        const container = document.getElementById('oddChoices');
+        const symbols = q.symbols;
+        symbols.forEach((sym, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = sym;
+          btn.dataset.index = i;
+          btn.addEventListener('click', function() {
+            if (gameState.locked) return;
+            const idx = parseInt(this.dataset.index);
+            if (idx === q.oddIndex) handleAnswer(1,1);
+            else handleAnswer(0,1);
+          });
+          container.appendChild(btn);
+        });
+        startTimer();
+      }
+    }
+
+    function startTimer() {
+      if (gameState.timerInterval) clearInterval(gameState.timerInterval);
+      let seconds = gameState.timerSeconds || 12;
+      const display = document.getElementById('timerDisplay');
+      if (display) display.textContent = seconds;
+      gameState.timerInterval = setInterval(() => {
+        seconds--;
+        if (display) display.textContent = seconds;
+        if (seconds <= 0) {
+          clearInterval(gameState.timerInterval);
+          gameState.timerInterval = null;
+          if (!gameState.locked) {
+            handleAnswer(null, null);
+          }
+        }
+      }, 1000);
+    }
+
+    function handleAnswer(playerAnswer, correctAnswer) {
+      if (gameState.locked) return;
+      gameState.locked = true;
+      clearInterval(gameState.timerInterval);
+      gameState.timerInterval = null;
+      document.querySelectorAll('.option-btn').forEach(b => b.style.pointerEvents = 'none');
+      
+      const isCorrect = (playerAnswer !== null && playerAnswer === correctAnswer);
+      if (isCorrect) {
+        gameState.correctCount++;
+        gameState.combo++;
+        let points = 25;
+        if (activeGame === 'math') points = 30;
+        else if (activeGame === 'pattern') points = 40;
+        else if (activeGame === 'sequence') points = 35;
+        else if (activeGame === 'focus') points = 25;
+        else if (activeGame === 'oddone') points = 30;
+        else if (activeGame === 'daily') points = 30;
+        if (gameState.combo >= 3) points += Math.min(10, gameState.combo*2);
+        gameState.score += points;
+        soundCorrect();
+        vibrate(12);
+        document.querySelectorAll('.option-btn').forEach(b => {
+          if (parseInt(b.dataset.value) === correctAnswer || b.dataset.value == correctAnswer) {
+            b.classList.add('correct');
+          }
+        });
+      } else {
+        gameState.combo = 0;
+        soundWrong();
+        vibrate(25);
+        document.querySelectorAll('.option-btn').forEach(b => {
+          if (parseInt(b.dataset.value) === correctAnswer || b.dataset.value == correctAnswer) {
+            b.classList.add('correct');
+          } else if (playerAnswer !== null && (parseInt(b.dataset.value) === playerAnswer || b.dataset.value == playerAnswer)) {
+            b.classList.add('wrong');
+          }
+        });
+      }
+
+      pendingTimeouts.push(setTimeout(() => {
+        gameState.questionIndex++;
+        if (gameState.questionIndex >= gameState.totalQuestions) {
+          endGame();
+        } else {
+          generateQuestion();
+        }
+      }, 600));
+    }
+
+    function endGame() {
+      clearAllTimers();
+      const correct = gameState.correctCount;
+      const total = gameState.totalQuestions;
+      const accuracy = Math.round((correct/total)*100);
+      let xpEarned = correct * 3 + Math.floor(correct/2) * 2;
+      if (gameState.daily) {
+        xpEarned += 50;
+        data.dailyCompleted = new Date().toDateString();
+        saveData();
+      }
+      data.xp += xpEarned;
+      data.totalCorrect += correct;
+      data.gamesPlayed++;
+      if (gameState.score > data.bestScore) data.bestScore = gameState.score;
+      if (activeGame && activeGame!=='daily') {
+        const keyMap = {memory:'memory',math:'math',pattern:'pattern',sequence:'sequence',focus:'focus',oddone:'oddone'};
+        const k = keyMap[activeGame] || 'memory';
+        if (gameState.score > (data.gameRecords[k]||0)) data.gameRecords[k] = gameState.score;
+      }
+      checkAchievements();
+      saveData();
+
+      const historyEntry = {
+        game: activeGame || 'daily',
+        date: new Date().toLocaleDateString(),
+        time: new Date().toLocaleTimeString(),
+        correct: correct,
+        total: total,
+        score: gameState.score
+      };
+      data.history.unshift(historyEntry);
+      if (data.history.length > 30) data.history = data.history.slice(0,30);
+      saveData();
+
+      let title = '🏆 Challenge Complete!';
+      let extra = '';
+      if (gameState.daily) extra = '✨ +50 XP bonus for daily!';
+      app.innerHTML = `
+        <div style="text-align:center;padding:30px 0;">
+          <div style="font-size:4rem;">🏆</div>
+          <h2 style="font-size:2rem;">${title}</h2>
+          <p class="text-muted">${extra}</p>
+          <div style="font-size:2.4rem;font-weight:700;margin:12px 0;">${correct} / ${total} correct</div>
+          <div class="flex" style="justify-content:center;gap:24px;flex-wrap:wrap;margin:16px 0;">
+            <span>⭐ Score: ${gameState.score}</span>
+            <span>🎯 Accuracy: ${accuracy}%</span>
+            <span>➕ XP: +${xpEarned}</span>
+          </div>
+          <button class="btn btn-primary" id="endHomeBtn">🏠 Home</button>
+          ${gameState.daily ? '' : `<button class="btn btn-success" id="endPlayAgainBtn" style="margin-left:12px;">🔄 Play Again</button>`}
+        </div>
+      `;
+      document.getElementById('endHomeBtn').addEventListener('click', ()=>{ activeGame=null; render(); });
+      const playAgain = document.getElementById('endPlayAgainBtn');
+      if (playAgain) playAgain.addEventListener('click', ()=>{ 
+        if (activeGame && activeGame!=='daily') { 
+          gameState.questionIndex = 0; 
+          gameState.score=0; 
+          gameState.correctCount=0; 
+          gameState.combo=0; 
+          generateQuestion(); 
+        } else { render(); }
+      });
+      soundComplete();
+    }
+
+    function checkAchievements() {
+      const achievements = data.achievements || [];
+      const add = (id) => { if (!achievements.includes(id)) achievements.push(id); };
+      if (data.gamesPlayed >= 1) add('first');
+      if (data.xp >= 100) add('100xp');
+      if (data.gamesPlayed >= 5) add('five');
+      if (data.streak >= 3) add('streak3');
+      if (data.totalCorrect >= 20) add('perfect');
+      data.achievements = achievements;
+    }
+
+    function renderProgress() {
+      const level = Math.floor(data.xp / 100);
+      const nextXP = (level+1)*100;
+      const progress = Math.min(100, ((data.xp % 100)/100)*100);
+      const records = data.gameRecords || {};
+      const achievementMap = {
+        'first':'🎮 Play your first game',
+        '100xp':'⭐ Earn 100 XP',
+        'five':'🔥 Play five games',
+        'streak3':'📅 3 Day Streak',
+        'perfect':'💎 Get 20/20 in a challenge'
+      };
+      const unlocked = data.achievements || [];
+      app.innerHTML = `
+        <div style="margin-bottom:12px;"><button class="btn btn-sm btn-outline" id="progressBack">← Back</button></div>
+        <div class="card text-center">
+          <div class="level-ring" style="--level-deg:${progress*3.6}deg;">
+            <div class="level-ring-inner"><span style="font-size:1.8rem;">${level+1}</span><span class="text-muted" style="font-size:0.7rem;">Level</span></div>
+          </div>
+          <div style="font-weight:600;font-size:1.2rem;">Level ${level+1}</div>
+          <div class="text-muted">${nextXP - data.xp} XP to next level</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+        </div>
+        <div class="card">
+          <div class="flex"><span>🎮 Games played: ${data.gamesPlayed}</span><span>🏆 Best score: ${data.bestScore}</span></div>
+          <div class="flex"><span>✅ Total correct: ${data.totalCorrect}</span><span>🔥 Streak: ${data.streak}</span></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px;">Game Records</h3>
+          <div class="flex"><span>🧠 Memory Flash</span><span>${records.memory||0}</span></div>
+          <div class="flex"><span>⚡ Mental Math</span><span>${records.math||0}</span></div>
+          <div class="flex"><span>🔷 Pattern Recall</span><span>${records.pattern||0}</span></div>
+          <div class="flex"><span>🔢 Sequence</span><span>${records.sequence||0}</span></div>
+          <div class="flex"><span>🎯 Focus Target</span><span>${records.focus||0}</span></div>
+          <div class="flex"><span>👁️ Odd One Out</span><span>${records.oddone||0}</span></div>
+        </div>
+        <div class="card">
+          <h3>Achievements</h3>
+          ${Object.entries(achievementMap).map(([id, desc]) => `
+            <div class="achievement-item ${unlocked.includes(id)?'':'locked'}">
+              <span>${unlocked.includes(id)?'✅':'🔒'}</span>
+              <span>${desc}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div style="height:20px;"></div>
+      `;
+      document.getElementById('progressBack').addEventListener('click', ()=>setTab('home'));
+    }
+
+    function renderHistory() {
+      const history = data.history || [];
+      app.innerHTML = `
+        <div style="margin-bottom:12px;"><button class="btn btn-sm btn-outline" id="historyBack">← Back</button></div>
+        <div class="card">
+          <h3>📜 History (latest 30)</h3>
+          ${history.length===0?'<p class="text-muted">No games played yet.</p>':''}
+          ${history.slice(0,30).map(h => `
+            <div class="history-item">
+              <div><strong>${h.game||'Game'}</strong><br><span class="text-muted" style="font-size:0.8rem;">${h.date||''} ${h.time||''}</span></div>
+              <div>${h.correct||0}/${h.total||20} correct<br>⭐ ${h.score||0}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="height:20px;"></div>
+      `;
+      document.getElementById('historyBack').addEventListener('click', ()=>setTab('home'));
+    }
+
+    function renderSettings() {
+      const settings = data.settings || { sound:true, vibration:true, dark:true };
+      app.innerHTML += `
+        <div class="settings-overlay" id="settingsOverlay">
+          <div class="settings-sheet">
+            <div class="flex"><h3>⚙️ Settings</h3><button class="btn btn-sm btn-outline" id="settingsClose">✕</button></div>
+            <div class="toggle-row"><span>🔊 Sound effects</span><div class="toggle ${settings.sound?'active':''}" data-key="sound"></div></div>
+            <div class="toggle-row"><span>📳 Vibration</span><div class="toggle ${settings.vibration?'active':''}" data-key="vibration"></div></div>
+            <div class="toggle-row"><span>🌙 Light theme</span><div class="toggle ${settings.dark?'active':''}" data-key="dark"></div></div>
+            <button class="btn btn-danger w-full mt-2" id="resetBtn">⚠️ Reset Progress</button>
+            <div style="height:20px;"></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('settingsClose').addEventListener('click', ()=>closeSettings());
+      document.querySelectorAll('.toggle').forEach(el => {
+        el.addEventListener('click', function() {
+          const key = this.dataset.key;
+          if (key) {
+            data.settings[key] = !data.settings[key];
+            this.classList.toggle('active');
+            saveData();
+            if (key === 'dark') applyTheme();
+          }
+        });
+      });
+      document.getElementById('resetBtn').addEventListener('click', ()=>{
+        if(confirm('Reset all progress?')) {
+          data = defaultData();
+          saveData();
+          closeSettings();
+          render();
+        }
+      });
+      function closeSettings() {
+        const ov = document.getElementById('settingsOverlay');
+        if (ov) ov.remove();
+      }
+      document.getElementById('settingsOverlay').addEventListener('click', function(e) {
+        if (e.target === this) closeSettings();
+      });
+    }
+
+    function applyTheme() {
+      if (data.settings.dark) {
+        document.body.style.background = '#070b16';
+        document.getElementById('app').style.background = '#070b16';
+      } else {
+        document.body.style.background = '#e8ecf4';
+        document.getElementById('app').style.background = '#e8ecf4';
+      }
+    }
+
+    function updateStreak() {
+      const today = new Date().toDateString();
+      if (data.lastDay !== today) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        if (data.lastDay === yesterday.toDateString()) {
+          data.streak += 1;
+        } else {
+          data.streak = 1;
+        }
+        data.lastDay = today;
+        saveData();
+      }
+    }
+
+    function init() {
+      updateStreak();
+      applyTheme();
+      const nav = document.createElement('div');
+      nav.className = 'bottom-nav';
+      nav.innerHTML = `
+        <button class="nav-item active" data-tab="home"><span>🏠</span>Home</button>
+        <button class="nav-item" data-tab="progress"><span>📈</span>Progress</button>
+        <button class="nav-item" data-tab="history"><span>🕘</span>History</button>
+      `;
+      document.body.appendChild(nav);
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const tab = this.dataset.tab;
+          document.querySelectorAll('.nav-item').forEach(b=>b.classList.remove('active'));
+          this.classList.add('active');
+          setTab(tab);
+        });
+      });
+      render();
+      document.addEventListener('visibilitychange', ()=>{
+        if (document.hidden && activeGame) clearAllTimers();
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+    if (document.readyState === 'complete') init();
+  })();
+</script>
+</body>
+</html>
